@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkSprint | URL Shortener</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="LinkSprint Home">
+        <span class="brand-mark">LS</span>
+        <span>
+          <strong>LinkSprint</strong>
+          <small>Smart URL Shortener</small>
+        </span>
+      </a>
+      <nav class="nav-actions">
+        <a href="#features">Features</a>
+        <a href="#links">Recent Links</a>
+        <button class="theme-btn" id="clearAllBtn" type="button">Clear Data</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="hero-content">
+          <span class="eyebrow">Frontend Project • HTML CSS JavaScript</span>
+          <h1>Shorten links, track clicks, and manage recent URLs.</h1>
+          <p>
+            A responsive URL shortener project with URL validation, custom alias,
+            generated short codes, copy action, localStorage saving, and click tracking.
+          </p>
+          <div class="hero-stats" aria-label="Project stats">
+            <div>
+              <strong id="totalLinks">0</strong>
+              <span>Total Links</span>
+            </div>
+            <div>
+              <strong id="totalClicks">0</strong>
+              <span>Total Clicks</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>Frontend</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="shortener-card" aria-label="URL shortener form">
+          <div class="card-header">
+            <div>
+              <h2>Create Short Link</h2>
+              <p>Paste a long URL and create an easy short link.</p>
+            </div>
+            <span class="status-pill">Live Demo</span>
+          </div>
+
+          <form id="shortenerForm" novalidate>
+            <div class="form-group">
+              <label for="longUrl">Long URL</label>
+              <input
+                id="longUrl"
+                type="url"
+                placeholder="https://example.com/very/long/link"
+                autocomplete="off"
+                required
+              />
+              <small class="hint">URL must start with http:// or https://</small>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="customAlias">Custom Alias <span>(optional)</span></label>
+                <input
+                  id="customAlias"
+                  type="text"
+                  placeholder="my-link"
+                  maxlength="24"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category">
+                  <option value="Personal">Personal</option>
+                  <option value="Portfolio">Portfolio</option>
+                  <option value="Study">Study</option>
+                  <option value="Work">Work</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="primary-btn" type="submit">Shorten URL</button>
+          </form>
+
+          <div class="result-box" id="resultBox" hidden>
+            <span>Your short link</span>
+            <div class="result-row">
+              <a id="shortUrlOutput" href="#" target="_blank" rel="noopener noreferrer"></a>
+              <button id="copyResultBtn" type="button">Copy</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="features-section" id="features">
+        <article>
+          <span>01</span>
+          <h3>URL Validation</h3>
+          <p>Checks whether the entered URL is correct before saving it.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Custom Alias</h3>
+          <p>Create readable short codes like portfolio, notes, or project-demo.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Click Tracking</h3>
+          <p>Counts clicks whenever a short link is opened from the list.</p>
+        </article>
+      </section>
+
+      <section class="links-panel" id="links">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Saved in Browser</span>
+            <h2>Recent Short Links</h2>
+          </div>
+          <div class="tools">
+            <input id="searchInput" type="search" placeholder="Search links..." />
+            <select id="filterCategory">
+              <option value="All">All Categories</option>
+              <option value="Personal">Personal</option>
+              <option value="Portfolio">Portfolio</option>
+              <option value="Study">Study</option>
+              <option value="Work">Work</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="links-list" id="linksList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
